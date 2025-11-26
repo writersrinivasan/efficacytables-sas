@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efficacy Tables Generator - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .card h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        select, textarea, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus, textarea:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .results-table th,
+        .results-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .results-table th {
+            background-color: #f7fafc;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        
+        .sample-data {
+            font-family: monospace;
+            font-size: 14px;
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .status {
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        
+        .status.success {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            color: #276749;
+        }
+        
+        .status.error {
+            background: #fed7d7;
+            border: 1px solid #feb2b2;
+            color: #c53030;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Efficacy Tables Generator</h1>
+            <p>Demo Application for Clinical Trial Efficacy Analysis</p>
+        </div>
+        
+        <div class="two-column">
+            <div>
+                <div class="card">
+                    <h2>🎯 Binary Response Analysis</h2>
+                    <div class="form-group">
+                        <label for="analysisType">Analysis Type:</label>
+                        <select id="analysisType">
+                            <option value="binary">Binary Response Rate</option>
+                            <option value="continuous" disabled>Continuous ANCOVA (Coming Soon)</option>
+                            <option value="survival" disabled>Survival Analysis (Coming Soon)</option>
+                            <option value="mmrm" disabled>Longitudinal MMRM (Coming Soon)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sampleData">Sample Data (JSON format):</label>
+                        <textarea id="sampleData" rows="10" placeholder="Paste your data here...">
+[
+    {"subject": "001", "treatment": "Active Drug", "response": 1, "age": 45, "sex": "F"},
+    {"subject": "002", "treatment": "Active Drug", "response": 0, "age": 52, "sex": "M"},
+    {"subject": "003", "treatment": "Placebo", "response": 0, "age": 38, "sex": "F"},
+    {"subject": "004", "treatment": "Active Drug", "response": 1, "age": 41, "sex": "M"},
+    {"subject": "005", "treatment": "Placebo", "response": 1, "age": 55, "sex": "F"},
+    {"subject": "006", "treatment": "Active Drug", "response": 1, "age": 33, "sex": "F"},
+    {"subject": "007", "treatment": "Placebo", "response": 0, "age": 47, "sex": "M"},
+    {"subject": "008", "treatment": "Active Drug", "response": 0, "age": 29, "sex": "F"}
+]</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="treatmentCol">Treatment Column:</label>
+                        <input type="text" id="treatmentCol" value="treatment" placeholder="treatment">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="responseCol">Response Column:</label>
+                        <input type="text" id="responseCol" value="response" placeholder="response">
+                    </div>
+                    
+                    <button onclick="analyzeData()" id="analyzeBtn">
+                        🔬 Analyze Data
+                    </button>
+                    
+                    <button onclick="generateSAS()" id="sasBtn" style="margin-left: 10px;">
+                        📝 Generate SAS Code
+                    </button>
+                </div>
+            </div>
+            
+            <div>
+                <div class="card">
+                    <h2>📈 Results</h2>
+                    <div id="status"></div>
+                    <div id="results"></div>
+                </div>
+                
+                <div class="card" id="sasCard" style="display: none;">
+                    <h2>💻 Generated SAS Code</h2>
+                    <div id="sasCode"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>📚 About This Demo</h2>
+            <p>This is a demonstration of the Efficacy Tables Web Application specification. The demo includes:</p>
+            <ul style="margin: 15px 0; padding-left: 30px;">
+                <li><strong>Binary Response Analysis</strong> - Response rates with exact confidence intervals</li>
+                <li><strong>Statistical Tests</strong> - Fisher's exact test, odds ratios, risk ratios</li>
+                <li><strong>SAS Code Generation</strong> - Production-ready SAS programs</li>
+                <li><strong>Interactive Interface</strong> - Real-time analysis and preview</li>
+            </ul>
+            <p>For the full application with ANCOVA, survival analysis, MMRM, and advanced features, follow the implementation checklist in the project documentation.</p>
+        </div>
+    </div>
+    
+    <script>
+        async function analyzeData() {
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const status = document.getElementById('status');
+            const results = document.getElementById('results');
+            
+            try {
+                analyzeBtn.disabled = true;
+                analyzeBtn.textContent = '🔄 Analyzing...';
+                
+                const data = JSON.parse(document.getElementById('sampleData').value);
+                const treatmentCol = document.getElementById('treatmentCol').value;
+                const responseCol = document.getElementById('responseCol').value;
+                
+                const response = await fetch('/api/analyze/binary', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        data,
+                        treatmentCol,
+                        responseCol
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showSuccess('Analysis completed successfully!');
+                    displayResults(result.results);
+                } else {
+                    showError('Analysis failed: ' + result.error);
+                }
+                
+            } catch (error) {
+                showError('Error: ' + error.message);
+            } finally {
+                analyzeBtn.disabled = false;
+                analyzeBtn.textContent = '🔬 Analyze Data';
+            }
+        }
+        
+        async function generateSAS() {
+            const sasBtn = document.getElementById('sasBtn');
+            const sasCard = document.getElementById('sasCard');
+            const sasCode = document.getElementById('sasCode');
+            
+            try {
+                sasBtn.disabled = true;
+                sasBtn.textContent = '🔄 Generating...';
+                
+                const treatmentCol = document.getElementById('treatmentCol').value;
+                const responseCol = document.getElementById('responseCol').value;
+                
+                const response = await fetch('/api/generate-sas', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        tableType: 'binary_response',
+                        configuration: {
+                            treatmentCol,
+                            responseCol
+                        }
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    sasCard.style.display = 'block';
+                    sasCode.innerHTML = `<div class="code-block">${result.sasCode}</div>`;
+                    showSuccess('SAS code generated successfully!');
+                } else {
+                    showError('SAS generation failed: ' + result.error);
+                }
+                
+            } catch (error) {
+                showError('Error generating SAS code: ' + error.message);
+            } finally {
+                sasBtn.disabled = false;
+                sasBtn.textContent = '📝 Generate SAS Code';
+            }
+        }
+        
+        function displayResults(results) {
+            const resultsDiv = document.getElementById('results');
+            
+            let html = '<table class="results-table">';
+            html += '<thead><tr>';
+            html += '<th>Treatment</th>';
+            html += '<th>N</th>';
+            html += '<th>Responders</th>';
+            html += '<th>Response Rate (%)</th>';
+            html += '<th>95% CI Lower</th>';
+            html += '<th>95% CI Upper</th>';
+            html += '</tr></thead>';
+            html += '<tbody>';
+            
+            for (const [treatment, data] of Object.entries(results)) {
+                if (treatment !== 'comparison') {
+                    html += '<tr>';
+                    html += `<td>${treatment}</td>`;
+                    html += `<td>${data.n}</td>`;
+                    html += `<td>${data.responders}</td>`;
+                    html += `<td>${data.responseRate.toFixed(1)}</td>`;
+                    html += `<td>${data.ciLower.toFixed(1)}</td>`;
+                    html += `<td>${data.ciUpper.toFixed(1)}</td>`;
+                    html += '</tr>';
+                }
+            }
+            
+            html += '</tbody></table>';
+            
+            if (results.comparison) {
+                html += '<div style="margin-top: 20px;">';
+                html += '<h3>Statistical Tests</h3>';
+                html += `<p><strong>Fisher's Exact p-value:</strong> ${results.comparison.pValue.toFixed(4)}</p>`;
+                html += `<p><strong>Odds Ratio:</strong> ${results.comparison.oddsRatio.toFixed(2)}</p>`;
+                html += `<p><strong>Risk Ratio:</strong> ${results.comparison.riskRatio.toFixed(2)}</p>`;
+                html += `<p><strong>Risk Difference:</strong> ${(results.comparison.riskDifference * 100).toFixed(1)}%</p>`;
+                html += '</div>';
+            }
+            
+            resultsDiv.innerHTML = html;
+        }
+        
+        function showSuccess(message) {
+            const status = document.getElementById('status');
+            status.innerHTML = `<div class="status success">✅ ${message}</div>`;
+        }
+        
+        function showError(message) {
+            const status = document.getElementById('status');
+            status.innerHTML = `<div class="status error">❌ ${message}</div>`;
+        }
+        
+        // Check server health on page load
+        window.addEventListener('load', async () => {
+            try {
+                const response = await fetch('/api/health');
+                const health = await response.json();
+                console.log('Server health:', health);
+            } catch (error) {
+                console.error('Server not responding:', error);
+            }
+        });
+    </script>
+</body>
+</html>
