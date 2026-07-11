@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_longitudinal_efficacy_data",
+  "source_file": "sas-datasets/longitudinal-mmrm/longitudinal_efficacy_data.sas",
+  "source_blob_sha": "a87e085873aa0686196bc2c3f42cb9cf0435f725",
+  "source_commit": "221ac06779021a127b96d00c3bcbfc1eee6f3b39",
+  "notes": "Generates a 200-subject x 5-visit pain-score dataset with within-subject random effects and MCAR/MAR dropout, then PROC PRINT, PROC MEANS, PROC FREQ, PROC TRANSPOSE (long-to-wide reshape by usubjid/trt01pn), PROC CORR (within-subject correlation matrix across visits) and a BY-group first./last. dropout-completion DATA step. Only edit: dropped the trailing libname outlib persist-to-disk block; everything through the final PROC MEANS run; is byte-identical to the source. The obs=100 cap lands on a clean subject boundary (first 20 subjects x 5 visits) so the by usubjid; logic is unaffected."
+}

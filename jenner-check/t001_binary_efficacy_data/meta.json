@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_binary_efficacy_data",
+  "source_file": "sas-datasets/binary-response/binary_efficacy_data.sas",
+  "source_blob_sha": "4416c29fd204170ed1d5db9dc1673217a563c61f",
+  "source_commit": "221ac06779021a127b96d00c3bcbfc1eee6f3b39",
+  "notes": "Generates a 200-subject synthetic binary-response efficacy dataset (streaminit-seeded, deterministic) with treatment, stratum, site, age, sex, response, then PROC PRINT + PROC FREQ summaries. Only edit: dropped the trailing libname outlib block that persisted the dataset to the author's local /Users/... path -- everything through the second PROC FREQ run; is byte-identical to the source. Runs unmodified otherwise."
+}

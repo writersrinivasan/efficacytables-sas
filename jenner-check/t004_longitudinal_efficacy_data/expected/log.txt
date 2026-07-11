@@ -1,0 +1,39 @@
+
+NOTE: Option OBS changed to 100.
+NOTE: DATA work.longitudinal_efficacy
+
+
+NOTE: Wrote work.longitudinal_efficacy (100 rows, 15 columns).
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+NOTE: PROC PRINT data=work.longitudinal_efficacy
+
+NOTE: PROC PRINT completed: 25 observations printed, 15 variables
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: PROC FREQ
+NOTE: ODS plot written: freq_mosaic_avisitn_aval.spec.json
+NOTE: ODS plot written: freq_mosaic_avisitn_chg.spec.json
+NOTE: PROC FREQ statement used.
+NOTE: PROC TRANSPOSE data=work.longitudinal_efficacy
+
+NOTE: Created 27 rows.
+NOTE: Output written to /tmp/work/r_fe3a99e4386c4caeb59148afdf8b5469/work/596d81de-f2f6-4b8f-9e7f-d64c2c807cf8/wide_data.avro.
+NOTE: PROC CORR data=wide_data
+
+NOTE: ODS plot written: corr_heatmap.spec.json
+NOTE: PROC CORR ODS Graphics generated.
+NOTE: DATA dropout_analysis
+
+
+NOTE: Read 100 rows from work.longitudinal_efficacy.
+NOTE: Wrote dropout_analysis (27 rows, 5 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: ODS plot written: freq_mosaic_trt01pn_completed_study.spec.json
+NOTE: PROC FREQ statement used.
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

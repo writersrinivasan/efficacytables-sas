@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_continuous_efficacy_data",
+  "source_file": "sas-datasets/continuous-ancova/continuous_efficacy_data.sas",
+  "source_blob_sha": "47921e781d7821326b12cb1ac91787d893edd3f0",
+  "source_commit": "221ac06779021a127b96d00c3bcbfc1eee6f3b39",
+  "notes": "Generates a 200-subject x 4-visit longitudinal disease-activity dataset (streaminit-seeded) with baseline/change-from-baseline and a realistic dropout pattern, then PROC PRINT, PROC MEANS (class trt01pn avisitn) and PROC FREQ (missing option) summaries. Only edit: dropped the trailing libname outlib persist-to-disk block; everything through the final PROC FREQ run; is byte-identical to the source."
+}

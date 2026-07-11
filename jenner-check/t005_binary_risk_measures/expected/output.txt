@@ -1,0 +1,92 @@
+                                         Risk Measures and Odds Ratio Analysis                                          
+
+                                                   The FREQ Procedure
+
+Table of Planned Treatment (N) by Binary Response (0=No, 1=Yes)
+
+Planned Treatment (N) |         0 |         1 |      Total
+----------------------+-----------+-----------+-----------
+0                     |        38 |        11 |         49
+                      |     40.43 |     11.70 |      52.13
+                      |     77.55 |     22.45 |     100.00
+                      |     61.29 |     34.38 |      52.13
+----------------------+-----------+-----------+-----------
+1                     |        24 |        21 |         45
+                      |     25.53 |     22.34 |      47.87
+                      |     53.33 |     46.67 |     100.00
+                      |     38.71 |     65.62 |      47.87
+----------------------+-----------+-----------+-----------
+Total                 |        62 |        32 |         94
+
+
+Column 1 Risk Estimates
+
+Risk (Row 1)                         0.7755
+Risk (Row 2)                         0.5333
+Risk Difference                      0.2422
+ASE                                  0.0953
+95% CI                         (0.0554, 0.4290)
+
+
+Relative Risk Estimates
+
+Type                                          Value    95% Lower    95% Upper
+----------------------------------------------------------------------------
+Relative Risk (Row 2/Row 1)                  0.6877       0.5034       0.9396
+Relative Risk (Row 1/Row 2)                  1.4541       1.0643       1.9867
+Odds Ratio                                   3.0227       1.2404       7.3658
+
+                                           Stratified Analysis by Risk Group                                            
+
+                                                   The FREQ Procedure
+
+Controlling for Randomization Stratum=High Risk
+
+Table of Planned Treatment (N) by Binary Response (0=No, 1=Yes)
+
+Planned Treatment (N) |         0 |         1 |      Total
+----------------------+-----------+-----------+-----------
+0                     |        21 |         7 |         28
+                      |     35.59 |     11.86 |      47.46
+                      |     75.00 |     25.00 |     100.00
+                      |     56.76 |     31.82 |      47.46
+----------------------+-----------+-----------+-----------
+1                     |        16 |        15 |         31
+                      |     27.12 |     25.42 |      52.54
+                      |     51.61 |     48.39 |     100.00
+                      |     43.24 |     68.18 |      52.54
+----------------------+-----------+-----------+-----------
+Total                 |        37 |        22 |         59
+
+
+Controlling for Randomization Stratum=Low Risk
+
+Table of Planned Treatment (N) by Binary Response (0=No, 1=Yes)
+
+Planned Treatment (N) |         0 |         1 |      Total
+----------------------+-----------+-----------+-----------
+0                     |        17 |         4 |         21
+                      |     48.57 |     11.43 |      60.00
+                      |     80.95 |     19.05 |     100.00
+                      |     68.00 |     40.00 |      60.00
+----------------------+-----------+-----------+-----------
+1                     |         8 |         6 |         14
+                      |     22.86 |     17.14 |      40.00
+                      |     57.14 |     42.86 |     100.00
+                      |     32.00 |     60.00 |      40.00
+----------------------+-----------+-----------+-----------
+Total                 |        25 |        10 |         35
+
+
+Summary Statistics for Planned Treatment (N) by Binary Response (0=No, 1=Yes)
+Controlling for Randomization Stratum
+
+Cochran-Mantel-Haenszel Statistics (Based on Table Scores)
+
+Statistic                             Value     DF         Prob
+--------------------------------------------------------------
+CMH General Association              5.6230      1       0.0177
+
+MH Common Odds Ratio                 2.9344
+95% CI Lower                         1.1983
+95% CI Upper                         7.1859

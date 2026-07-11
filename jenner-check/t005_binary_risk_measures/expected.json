@@ -1,0 +1,13 @@
+{
+  "_captured_at": "2026-07-11T10:05:00Z",
+  "_captured_run_id": "r_f81c47c080cf4c948df09227a4c63025",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA work.binary_efficacy",
+    "NOTE: PROC FREQ",
+    "NOTE: PROC FREQ statement used."
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}
