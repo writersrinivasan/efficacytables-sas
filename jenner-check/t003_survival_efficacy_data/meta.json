@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_survival_efficacy_data",
+  "source_file": "sas-datasets/survival-analysis/survival_efficacy_data.sas",
+  "source_blob_sha": "8bd75c1423928a9849a7d337559e84b2c4fe6949",
+  "source_commit": "221ac06779021a127b96d00c3bcbfc1eee6f3b39",
+  "notes": "Generates a 200-subject time-to-event dataset (streaminit-seeded) with exponential survival times, administrative + random censoring, ECOG/site/age prognostic effects, then PROC PRINT, PROC MEANS, PROC FREQ and PROC LIFETEST (Kaplan-Meier with log-rank test across treatment strata). Only edit: dropped the trailing libname outlib persist-to-disk block; everything through the PROC LIFETEST run; is byte-identical to the source."
+}

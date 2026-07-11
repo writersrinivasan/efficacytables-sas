@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-07-11T09:40:00Z",
+  "_captured_run_id": "r_4a4918162772407799217ece0c967240",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA work.binary_efficacy",
+    "NOTE: Wrote work.binary_efficacy",
+    "NOTE: PROC PRINT data=work.binary_efficacy",
+    "NOTE: PROC FREQ"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

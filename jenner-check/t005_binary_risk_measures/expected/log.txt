@@ -1,0 +1,16 @@
+
+NOTE: Option OBS changed to 100.
+NOTE: DATA work.binary_efficacy
+
+
+NOTE: Wrote work.binary_efficacy (100 rows, 11 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: ODS plot written: freq_mosaic_trt01pn_response.spec.json
+NOTE: PROC FREQ statement used.
+NOTE: PROC FREQ
+NOTE: ODS plot written: freq_mosaic_stratum_trt01pn.spec.json
+NOTE: ODS plot written: freq_mosaic_trt01pn_response.spec.json
+NOTE: PROC FREQ statement used.

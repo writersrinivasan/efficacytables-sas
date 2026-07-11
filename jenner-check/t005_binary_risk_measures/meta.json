@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_binary_risk_measures",
+  "source_file": "sas-datasets/binary-response/binary_efficacy_analysis.sas (standalone risk-measures section, lines 167-180) + sas-datasets/binary-response/binary_efficacy_data.sas (data generation)",
+  "source_blob_sha": "42d8340eee991ed977974bc3dad0c5558dfe8b86",
+  "source_commit": "221ac06779021a127b96d00c3bcbfc1eee6f3b39",
+  "notes": "Combines the repo's binary data-gen DATA step with the standalone (non-macro) PROC FREQ risk-measures section of binary_efficacy_analysis.sas: relrisk/riskdiff (relative risk, odds ratio, risk difference with CI) and a 3-way stratified Cochran-Mantel-Haenszel test. Only edit: inlib.binary_efficacy -> work.binary_efficacy (the libname pointed at the author's local disk path; the dataset is generated in the same job instead). The %binary_efficacy_table macro elsewhere in this file calls quantile('beta',...) inside PROC SQL for its Clopper-Pearson exact CI, which hits an unrelated Jenner PROC SQL function-registration gap (filed as EastAgile/jenner-language test 403947) -- this bundle sticks to the two standalone PROC FREQ blocks that run cleanly and are unaffected by that gap."
+}

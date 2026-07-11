@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-07-11T09:45:00Z",
+  "_captured_run_id": "r_52d7fcd980fe4013b536bcfe438cf448",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA work.survival_efficacy",
+    "NOTE: Wrote work.survival_efficacy",
+    "NOTE: PROC LIFETEST data=work.survival_efficacy",
+    "NOTE: PROC LIFETEST completed."
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}
